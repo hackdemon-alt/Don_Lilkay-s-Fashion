@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Don_Lilkay's Fashion — Men's Clothes & Sneakers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ============================================================
+       RESET & CSS VARIABLES
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #080808;
+      --deep:    #111111;
+      --charcoal:#1c1c1c;
+      --mid:     #2e2e2e;
+      --smoke:   #5a5a5a;
+      --silver:  #a8a8a8;
+      --cream:   #f2ede6;
+      --white:   #fafafa;
+      --gold:    #c8a84b;
+      --gold-lt: #e4c97a;
+      --gold-dk: #9a7d34;
+      --red:     #c0392b;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-ui:      'Barlow Condensed', sans-serif;
+      --font-body:    'Barlow', sans-serif;
+      --nav-h: 72px;
+      --ease: cubic-bezier(.25,.46,.45,.94);
+      --ease-out: cubic-bezier(.16,1,.3,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    img { display: block; width: 100%; object-fit: cover; }
+    a   { color: inherit; text-decoration: none; }
+    ul  { list-style: none; }
+    button { cursor: none; border: none; background: none; font: inherit; }
+
+    /* ============================================================
+       CUSTOM CURSOR
+    ============================================================ */
+    #cursor {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      pointer-events: none; mix-blend-mode: difference;
+    }
+    #cursor .dot {
+      position: absolute; transform: translate(-50%,-50%);
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold); transition: transform .15s var(--ease);
+    }
+    #cursor .ring {
+      position: absolute; transform: translate(-50%,-50%);
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1.5px solid var(--gold-lt);
+      transition: width .35s var(--ease-out), height .35s var(--ease-out),
+                  transform .08s linear, opacity .3s;
+      opacity: .65;
+    }
+    body.hovering #cursor .dot { transform: translate(-50%,-50%) scale(2.5); }
+    body.hovering #cursor .ring { width: 56px; height: 56px; opacity: .35; }
+
+    /* ============================================================
+       LOADER
+    ============================================================ */
+    #loader {
+      position: fixed; inset: 0; z-index: 9000;
+      background: var(--black);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 20px;
+      transition: opacity .6s var(--ease), visibility .6s;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    #loader .brand-mark {
+      font-family: var(--font-display);
+      font-size: clamp(2rem,5vw,3.5rem);
+      font-weight: 600; letter-spacing: .12em; color: var(--gold);
+      animation: pulse 1.4s var(--ease) infinite alternate;
+    }
+    #loader .bar {
+      width: 180px; height: 1px; background: var(--mid);
+      position: relative; overflow: hidden;
+    }
+    #loader .bar::after {
+      content:''; position: absolute; inset-block: 0; left: -100%;
+      width: 100%; background: var(--gold);
+      animation: loadbar 1.2s var(--ease-out) forwards;
+    }
+    @keyframes loadbar { to { left: 0; } }
+    @keyframes pulse { from { opacity:.5; } to { opacity:1; } }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      padding: 0 clamp(1.5rem,5vw,4rem);
+      transition: background .4s var(--ease), box-shadow .4s;
+    }
+    nav.scrolled {
+      background: rgba(8,8,8,.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(200,168,75,.18);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: .05em; color: var(--gold);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .nav-logo span { color: var(--cream); font-weight: 300; }
+    .nav-links {
+      display: flex; gap: 2.5rem;
+      margin: 0 auto;
+      font-family: var(--font-ui);
+      font-size: .85rem; letter-spacing: .18em; text-transform: uppercase;
+      font-weight: 500;
+    }
+    .nav-links a {
+      position: relative; color: var(--silver);
+      transition: color .25s;
+    }
+    .nav-links a::after {
+      content:''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width .3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 1.2rem; flex-shrink: 0; }
+    .nav-actions .icon-btn {
+      color: var(--silver); font-size: 1.2rem;
+      transition: color .25s; position: relative;
+    }
+    .nav-actions .icon-btn:hover { color: var(--gold); }
+    .cart-count {
+      position: absolute; top: -6px; right: -6px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--gold); color: var(--black);
+      font-family: var(--font-ui); font-size: .6rem;
+      font-weight: 800; display: flex; align-items:center; justify-content:center;
+    }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      padding: 4px; color: var(--silver);
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: currentColor; transition: .3s;
+    }
+
+    /* ============================================================
+       MOBILE MENU
+    ============================================================ */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 490;
+      background: var(--deep);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2.5rem;
+      transform: translateX(100%);
+      transition: transform .5s var(--ease-out);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: clamp(2rem,8vw,3.5rem);
+      font-weight: 600; color: var(--cream);
+      letter-spacing: .04em;
+      transition: color .25s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: clamp(2rem,6vw,6rem);
+      padding-top: calc(var(--nav-h) + 4rem);
+      background: linear-gradient(135deg,var(--black) 0%,var(--deep) 100%);
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-ui); font-size: .75rem;
+      letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: 1rem;
+      animation: fadeUp .9s var(--ease-out) .6s both;
+    }
+    .hero-eyebrow::before {
+      content:''; display: block; width: 40px; height: 1px; background: var(--gold);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem,6.5vw,6.5rem);
+      font-weight: 700; line-height: .96;
+      letter-spacing: -.01em; color: var(--white);
+      margin-bottom: 2rem;
+      animation: fadeUp .9s var(--ease-out) .75s both;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-sub {
+      font-size: .95rem; color: var(--silver); max-width: 360px;
+      line-height: 1.75; margin-bottom: 3rem;
+      animation: fadeUp .9s var(--ease-out) .9s both;
+    }
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .9s var(--ease-out) 1.05s both;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: 1rem 2.2rem;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--font-ui); font-size: .8rem;
+      letter-spacing: .2em; text-transform: uppercase; font-weight: 700;
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: 1rem 2.2rem;
+      border: 1px solid var(--smoke);
+      color: var(--cream);
+      font-family: var(--font-ui); font-size: .8rem;
+      letter-spacing: .2em; text-transform: uppercase; font-weight: 600;
+      transition: border-color .25s, color .25s, transform .2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+      animation: fadeIn 1.2s var(--ease-out) .3s both;
+    }
+    .hero-right img {
+      height: 100%; object-position: center top;
+    }
+    .hero-right::before {
+      content:''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg,var(--black) 0%,transparent 30%),
+                  linear-gradient(to top,var(--black) 0%,transparent 40%);
+    }
+    .hero-badge {
+      position: absolute; bottom: 2.5rem; right: 2.5rem; z-index: 2;
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: rgba(8,8,8,.8);
+      font-family: var(--font-ui); text-align: center;
+      animation: spin 20s linear infinite;
+    }
+    .hero-badge .badge-inner {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 2px;
+      animation: spin 20s linear infinite reverse;
+    }
+    .badge-inner .num {
+      font-size: 2rem; font-weight: 800; color: var(--gold); line-height: 1;
+    }
+    .badge-inner .label {
+      font-size: .55rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--silver);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: clamp(2rem,6vw,6rem);
+      display: flex; align-items: center; gap: .8rem;
+      font-family: var(--font-ui); font-size: .7rem;
+      letter-spacing: .3em; text-transform: uppercase; color: var(--smoke);
+      animation: fadeUp .9s var(--ease-out) 1.3s both;
+    }
+    .hero-scroll .scroll-line {
+      width: 40px; height: 1px; background: var(--smoke);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { width: 40px; opacity:.5; }
+      50%      { width: 70px; opacity:1; }
+    }
+
+    /* ============================================================
+       TICKER STRIP
+    ============================================================ */
+    .ticker {
+      background: var(--gold); overflow: hidden;
+      padding: .7rem 0; white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex; gap: 0;
+      animation: tickerRun 24s linear infinite;
+    }
+    .ticker-item {
+      font-family: var(--font-ui); font-size: .72rem;
+      font-weight: 700; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--black); padding: 0 3rem;
+      display: inline-flex; align-items: center; gap: 3rem;
+    }
+    .ticker-item::after {
+      content: '✦'; font-size: .55rem; opacity: .6;
+    }
+    @keyframes tickerRun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ============================================================
+       SECTION COMMON
+    ============================================================ */
+    section { padding: clamp(4rem,10vw,9rem) clamp(1.5rem,5vw,4rem); }
+    .section-head { margin-bottom: clamp(2.5rem,5vw,4.5rem); }
+    .section-tag {
+      font-family: var(--font-ui); font-size: .72rem;
+      letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gold); display: flex; align-items: center; gap: .8rem;
+      margin-bottom: 1rem;
+    }
+    .section-tag::before { content:''; width: 28px; height: 1px; background: var(--gold); }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem,4.5vw,4rem);
+      font-weight: 600; line-height: 1.06; letter-spacing: -.01em;
+      color: var(--white);
+    }
+    .section-title em { color: var(--gold); font-style: italic; }
+
+    /* ============================================================
+       CATEGORIES
+    ============================================================ */
+    .categories { background: var(--deep); }
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1.5px;
+    }
+    .cat-card {
+      position: relative; overflow: hidden;
+      aspect-ratio: 4/5; cursor: none;
+    }
+    .cat-card:first-child { grid-row: span 2; aspect-ratio: auto; }
+    .cat-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .7s var(--ease);
+    }
+    .cat-card:hover .cat-img { transform: scale(1.06); }
+    .cat-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,.85) 0%, transparent 55%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 2.5rem;
+    }
+    .cat-tag {
+      font-family: var(--font-ui); font-size: .68rem;
+      letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .6rem;
+    }
+    .cat-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem,3vw,2.6rem);
+      font-weight: 700; color: var(--white);
+      margin-bottom: 1.2rem; line-height: 1.1;
+    }
+    .cat-link {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--font-ui); font-size: .75rem;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+      transition: gap .25s;
+    }
+    .cat-link:hover { gap: 1rem; }
+    .cat-link::after { content: '→'; font-size: .9em; }
+
+    /* ============================================================
+       PRODUCTS
+    ============================================================ */
+    .products { background: var(--black); }
+    .products-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .filter-tabs {
+      display: flex; gap: .5rem; flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-family: var(--font-ui); font-size: .72rem;
+      letter-spacing: .18em; text-transform: uppercase; font-weight: 600;
+      padding: .55rem 1.3rem;
+      border: 1px solid var(--mid); color: var(--silver);
+      transition: border-color .25s, color .25s, background .25s;
+      cursor: none;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--gold); color: var(--gold);
+      background: rgba(200,168,75,.07);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(280px,100%), 1fr));
+      gap: clamp(1rem,2vw,1.5rem);
+    }
+    .product-card {
+      background: var(--charcoal);
+      position: relative; overflow: hidden;
+      transition: transform .35s var(--ease);
+      cursor: none;
+    }
+    .product-card:hover { transform: translateY(-6px); }
+    .product-card.hidden { display: none; }
+    .product-img-wrap {
+      position: relative; aspect-ratio: 3/4; overflow: hidden;
+      background: var(--deep);
+    }
+    .product-img-wrap img {
+      height: 100%; transition: transform .6s var(--ease);
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      font-family: var(--font-ui); font-size: .6rem;
+      font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+      padding: .35rem .8rem; background: var(--gold); color: var(--black);
+    }
+    .product-badge.sale { background: var(--red); color: var(--white); }
+    .product-actions {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(8,8,8,.5);
+      opacity: 0; transition: opacity .3s;
+    }
+    .product-card:hover .product-actions { opacity: 1; }
+    .quick-add {
+      padding: .9rem 1.8rem;
+      background: var(--gold); color: var(--black);
+      font-family: var(--font-ui); font-size: .72rem;
+      letter-spacing: .2em; text-transform: uppercase; font-weight: 800;
+      transition: background .2s, transform .2s;
+      cursor: none;
+    }
+    .quick-add:hover { background: var(--gold-lt); transform: scale(1.03); }
+    .product-info { padding: 1.2rem 1.4rem 1.4rem; }
+    .product-category {
+      font-family: var(--font-ui); font-size: .65rem;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .4rem;
+    }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--white); margin-bottom: .6rem; line-height: 1.3;
+    }
+    .product-price-row {
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .product-price {
+      font-family: var(--font-ui); font-size: 1rem;
+      font-weight: 700; color: var(--gold);
+    }
+    .product-old {
+      font-family: var(--font-ui); font-size: .85rem;
+      color: var(--smoke); text-decoration: line-through;
+    }
+    .product-sizes {
+      display: flex; gap: .35rem; margin-top: .7rem; flex-wrap: wrap;
+    }
+    .size-dot {
+      width: 28px; height: 28px;
+      border: 1px solid var(--mid);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-ui); font-size: .6rem;
+      font-weight: 600; color: var(--silver);
+      transition: border-color .2s, color .2s;
+      cursor: none;
+    }
+    .size-dot:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ============================================================
+       BRAND STATEMENT
+    ============================================================ */
+    .brand-statement {
+      background: var(--gold);
+      padding: clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,4rem);
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+    }
+    .statement-quote {
+      font-family: var(--font-display);
+      font-size: clamp(2rem,5vw,4.5rem);
+      font-weight: 600; line-height: 1.1;
+      color: var(--black); max-width: 900px;
+      margin-bottom: 2.5rem;
+    }
+    .statement-quote em { font-style: italic; }
+    .statement-author {
+      font-family: var(--font-ui); font-size: .72rem;
+      letter-spacing: .3em; text-transform: uppercase;
+      color: rgba(0,0,0,.55);
+    }
+
+    /* ============================================================
+       ABOUT / STORY
+    ============================================================ */
+    .about { background: var(--deep); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem,6vw,7rem); align-items: center;
+    }
+    .about-img-stack { position: relative; }
+    .about-img-main {
+      aspect-ratio: 4/5; background: var(--charcoal);
+      overflow: hidden; position: relative;
+    }
+    .about-img-main img { height: 100%; }
+    .about-img-accent {
+      position: absolute; bottom: -2rem; right: -2rem;
+      width: 55%; aspect-ratio: 1;
+      overflow: hidden; border: 4px solid var(--deep);
+    }
+    .about-img-accent img { height: 100%; }
+    .about-num {
+      position: absolute; top: 2rem; left: -2rem;
+      font-family: var(--font-display);
+      font-size: 8rem; font-weight: 700;
+      color: rgba(200,168,75,.08); line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+    .about-content { padding-bottom: 4rem; }
+    .about-text {
+      color: var(--silver); line-height: 1.85;
+      margin-bottom: 1.5rem; font-size: .95rem;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.5rem; margin: 2.5rem 0;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--mid);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem,3.5vw,3rem);
+      font-weight: 700; color: var(--gold);
+      display: block; line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--font-ui); font-size: .7rem;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--smoke); margin-top: .4rem; display: block;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    .testimonials { background: var(--black); overflow: hidden; }
+    .testi-slider { position: relative; }
+    .testi-track {
+      display: flex; transition: transform .5s var(--ease-out);
+    }
+    .testi-card {
+      min-width: 100%; padding: 0 clamp(0,8vw,10rem);
+      text-align: center;
+    }
+    .testi-stars {
+      color: var(--gold); font-size: 1.1rem;
+      letter-spacing: .2em; margin-bottom: 2rem;
+    }
+    .testi-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem,3vw,2.2rem);
+      font-weight: 400; font-style: italic;
+      color: var(--white); line-height: 1.5;
+      margin-bottom: 2.5rem; max-width: 780px; margin-inline: auto;
+    }
+    .testi-author {
+      font-family: var(--font-ui); font-size: .75rem;
+      letter-spacing: .25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .25rem;
+    }
+    .testi-location { font-family: var(--font-ui); font-size: .7rem; color: var(--smoke); }
+    .testi-nav {
+      display: flex; justify-content: center; gap: .75rem; margin-top: 3rem;
+    }
+    .testi-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--mid); border: none;
+      transition: background .25s, transform .25s; cursor: none;
+    }
+    .testi-dot.active { background: var(--gold); transform: scale(1.4); }
+
+    /* ============================================================
+       NEWSLETTER
+    ============================================================ */
+    .newsletter {
+      background: var(--charcoal);
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+    }
+    .newsletter-content {
+      padding: clamp(3rem,6vw,6rem) clamp(1.5rem,5vw,4rem);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .newsletter-form { display: flex; gap: 0; margin-top: 2rem; }
+    .newsletter-input {
+      flex: 1; padding: 1rem 1.4rem;
+      background: var(--black); border: 1px solid var(--mid);
+      border-right: none; color: var(--white);
+      font-family: var(--font-body); font-size: .9rem;
+      outline: none; transition: border-color .25s;
+    }
+    .newsletter-input::placeholder { color: var(--smoke); }
+    .newsletter-input:focus { border-color: var(--gold); }
+    .newsletter-submit {
+      padding: 1rem 1.8rem;
+      background: var(--gold); color: var(--black);
+      font-family: var(--font-ui); font-size: .75rem;
+      letter-spacing: .2em; text-transform: uppercase; font-weight: 800;
+      transition: background .25s; cursor: none; border: none;
+    }
+    .newsletter-submit:hover { background: var(--gold-lt); }
+    .newsletter-img { overflow: hidden; }
+    .newsletter-img img { height: 100%; object-position: center; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--deep);
+      padding: clamp(3rem,6vw,6rem) clamp(1.5rem,5vw,4rem) 2rem;
+      border-top: 1px solid var(--mid);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 4rem;
+    }
+    .footer-brand .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--gold); margin-bottom: 1.2rem;
+    }
+    .footer-brand .logo span { color: var(--cream); font-weight: 300; }
+    .footer-brand p {
+      color: var(--smoke); font-size: .88rem;
+      line-height: 1.8; max-width: 260px; margin-bottom: 2rem;
+    }
+    .social-links { display: flex; gap: .75rem; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border: 1px solid var(--mid);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--silver); font-size: .9rem;
+      transition: border-color .25s, color .25s, background .25s;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(200,168,75,.08); }
+    .footer-col h4 {
+      font-family: var(--font-ui); font-size: .72rem;
+      letter-spacing: .25em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 1.5rem; font-weight: 700;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: .75rem; }
+    .footer-col ul a {
+      font-size: .88rem; color: var(--smoke);
+      transition: color .25s;
+    }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 2rem; border-top: 1px solid var(--mid);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p {
+      font-family: var(--font-ui); font-size: .7rem;
+      letter-spacing: .12em; color: var(--smoke);
+    }
+    .payment-icons { display: flex; gap: .5rem; }
+    .pay-icon {
+      padding: .25rem .6rem;
+      border: 1px solid var(--mid);
+      font-family: var(--font-ui); font-size: .6rem;
+      letter-spacing: .1em; color: var(--smoke);
+    }
+
+    /* ============================================================
+       CART SIDEBAR
+    ============================================================ */
+    .cart-overlay {
+      position: fixed; inset: 0; z-index: 600;
+      background: rgba(0,0,0,.7); backdrop-filter: blur(4px);
+      opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s;
+    }
+    .cart-overlay.open { opacity: 1; visibility: visible; }
+    .cart-sidebar {
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: min(420px,100vw);
+      background: var(--deep);
+      border-left: 1px solid var(--mid);
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .45s var(--ease-out);
+    }
+    .cart-overlay.open .cart-sidebar { transform: translateX(0); }
+    .cart-header {
+      padding: 1.5rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--mid);
+    }
+    .cart-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem; font-weight: 600;
+    }
+    .cart-close {
+      font-size: 1.4rem; color: var(--silver);
+      transition: color .25s; cursor: none;
+    }
+    .cart-close:hover { color: var(--gold); }
+    .cart-body { flex: 1; overflow-y: auto; padding: 1.5rem 2rem; }
+    .cart-empty {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      height: 100%; gap: 1rem;
+      color: var(--smoke); text-align: center;
+    }
+    .cart-empty .icon { font-size: 3rem; opacity:.3; }
+    .cart-items { display: flex; flex-direction: column; gap: 1.2rem; }
+    .cart-item {
+      display: grid; grid-template-columns: 80px 1fr auto;
+      gap: 1rem; align-items: start;
+      padding-bottom: 1.2rem; border-bottom: 1px solid var(--mid);
+    }
+    .cart-item-img { aspect-ratio:3/4; background:var(--charcoal); overflow:hidden; }
+    .cart-item-img img { height:100%; }
+    .cart-item-name {
+      font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+      margin-bottom: .2rem;
+    }
+    .cart-item-meta { font-size: .8rem; color: var(--smoke); margin-bottom: .5rem; }
+    .cart-item-price {
+      font-family: var(--font-ui); font-weight: 700; color: var(--gold);
+    }
+    .cart-item-remove { font-size: 1.1rem; color: var(--smoke); cursor:none; transition:color .2s; }
+    .cart-item-remove:hover { color: var(--red); }
+    .cart-footer {
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--mid);
+    }
+    .cart-total {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 1.2rem;
+    }
+    .cart-total span { font-family: var(--font-ui); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--silver); }
+    .cart-total strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--gold); }
+    .cart-checkout {
+      display: block; width: 100%; padding: 1rem;
+      background: var(--gold); color: var(--black); text-align: center;
+      font-family: var(--font-ui); font-size: .8rem;
+      letter-spacing: .2em; text-transform: uppercase; font-weight: 800;
+      transition: background .25s; cursor: none; border: none;
+    }
+    .cart-checkout:hover { background: var(--gold-lt); }
+
+    /* ============================================================
+       TOAST
+    ============================================================ */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; z-index: 700;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--charcoal);
+      border: 1px solid var(--gold);
+      padding: .9rem 2rem;
+      font-family: var(--font-ui); font-size: .78rem;
+      letter-spacing: .15em; text-transform: uppercase; color: var(--gold);
+      transition: transform .4s var(--ease-out), opacity .4s;
+      opacity: 0; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ============================================================
+       PLACEHOLDER IMAGES (colored backgrounds as stand-ins)
+    ============================================================ */
+    .img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right {
+        position: absolute; inset: 0; z-index: 0; opacity: .25;
+      }
+      .hero-left {
+        position: relative; z-index: 1;
+        min-height: 100vh; background: transparent;
+      }
+      .cat-grid { grid-template-columns: 1fr; }
+      .cat-card:first-child { grid-row: span 1; aspect-ratio: 4/5; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-accent { bottom: -1rem; right: -1rem; }
+      .newsletter { grid-template-columns: 1fr; }
+      .newsletter-img { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-ctas { flex-direction: column; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-input { border-right: 1px solid var(--mid); }
+    }
+    @media (max-width: 480px) {
+      .products-header { flex-direction: column; align-items: flex-start; }
+      .about-img-accent { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor">
+  <div class="dot"></div>
+  <div class="ring"></div>
+</div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="brand-mark">Don_Lilkay's</div>
+  <div class="bar"></div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#shop" onclick="closeMobile()">Shop</a>
+  <a href="#about" onclick="closeMobile()">Our Story</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="nav-logo">Don_Lilkay's<span> Fashion</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="icon-btn" aria-label="Search">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="icon-btn" style="position:relative" onclick="toggleCart()" aria-label="Cart">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero" style="padding:0;">
+  <div class="hero-left">
+    <div class="hero-eyebrow">New Season 2025</div>
+    <h1 class="hero-title">
+      Dress Like<br>A <em>King.</em><br>Move Like<br>A Legend.
+    </h1>
+    <p class="hero-sub">
+      Premium men's fashion curated for the bold — from sharp streetwear to
+      exclusive sneakers that command every room.
+    </p>
+    <div class="hero-ctas">
+      <a href="#shop" class="btn-primary">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Shop Now
+      </a>
+      <a href="#categories" class="btn-outline">Explore Collections</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Scroll to Explore
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Stylized hero background using CSS gradients -->
+    <div style="width:100%;height:100%;background:linear-gradient(160deg,#1a1408 0%,#2e1f05 35%,#1c1408 60%,#080808 100%);display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 500 600" width="320" style="opacity:.18;position:absolute;right:10%;top:50%;transform:translateY(-50%)">
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="420" font-family="serif" font-style="italic" fill="currentColor" style="color:#c8a84b">D</text>
+      </svg>
+      <div style="text-align:center;position:relative;z-index:2;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:7rem;font-weight:700;color:#c8a84b;opacity:.9;line-height:1;">DL</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(200,168,75,.5);margin-top:.5rem;">Est. 2025</div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-inner">
+        <span class="num">100%</span>
+        <span class="label">Premium<br>Quality</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">New Arrivals</span>
+    <span class="ticker-item">Free Shipping over GHS 500</span>
+    <span class="ticker-item">Exclusive Drops Weekly</span>
+    <span class="ticker-item">Premium Sneakers</span>
+    <span class="ticker-item">Men's Fashion</span>
+    <span class="ticker-item">Don_Lilkay's Fashion</span>
+    <span class="ticker-item">New Arrivals</span>
+    <span class="ticker-item">Free Shipping over GHS 500</span>
+    <span class="ticker-item">Exclusive Drops Weekly</span>
+    <span class="ticker-item">Premium Sneakers</span>
+    <span class="ticker-item">Men's Fashion</span>
+    <span class="ticker-item">Don_Lilkay's Fashion</span>
+  </div>
+</div>
+
+<!-- ===== CATEGORIES ===== -->
+<section id="categories" class="categories">
+  <div class="section-head reveal">
+    <div class="section-tag">Collections</div>
+    <h2 class="section-title">Shop by <em>Category</em></h2>
+  </div>
+  <div class="cat-grid reveal">
+    <div class="cat-card">
+      <div style="width:100%;height:100%;background:linear-gradient(145deg,#1c1810 0%,#2a2015 50%,#111 100%);" class="cat-img" aria-hidden="true"></div>
+      <div class="cat-overlay">
+        <div class="cat-tag">Category 01</div>
+        <div class="cat-name">Men's<br>Clothing</div>
+        <a href="#shop" class="cat-link" onclick="filterProducts('clothing')">Browse Collection</a>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div style="width:100%;height:100%;background:linear-gradient(145deg,#0f1218 0%,#1a1f28 50%,#0a0a0a 100%);" class="cat-img" aria-hidden="true"></div>
+      <div class="cat-overlay">
+        <div class="cat-tag">Category 02</div>
+        <div class="cat-name">Premium<br>Sneakers</div>
+        <a href="#shop" class="cat-link" onclick="filterProducts('sneakers')">Browse Collection</a>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div style="width:100%;height:100%;background:linear-gradient(145deg,#181012 0%,#261520 50%,#0a0a0a 100%);" class="cat-img" aria-hidden="true"></div>
+      <div class="cat-overlay">
+        <div class="cat-tag">Category 03</div>
+        <div class="cat-name">Accessories</div>
+        <a href="#shop" class="cat-link" onclick="filterProducts('accessories')">Browse Collection</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SHOP / PRODUCTS ===== -->
+<section id="shop" class="products">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-tag">Our Selection</div>
+      <h2 class="section-title">New <em>Arrivals</em></h2>
+    </div>
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('clothing', this)">Clothing</button>
+      <button class="filter-btn" onclick="filterProducts('sneakers', this)">Sneakers</button>
+      <button class="filter-btn" onclick="filterProducts('accessories', this)">Accessories</button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid">
+
+    <!-- Product 1 -->
+    <div class="product-card" data-category="clothing">
+      <div class="product-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#1e1408 0%,#2d1f08 60%,#111 100%);display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 120 120" width="80" style="opacity:.3"><rect x="20" y="30" width="80" height="70" rx="4" fill="currentColor"/><path d="M20 30 Q60 10 100 30" fill="currentColor"/></svg>
+        </div>
+        <span class="product-badge">New</span>
+        <div class="product-actions">
+          <button class="quick-add" onclick="addToCart('Oversized Graphic Tee','GHS 180','Clothing')">+ Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Clothing</div>
+        <div class="product-name">Oversized Graphic Tee</div>
+        <div class="product-price-row">
+          <span class="product-price">GHS 180</span>
+        </div>
+        <div class="product-sizes">
+          <div class="size-dot">S</div><div class="size-dot">M</div><div class="size-dot">L</div><div class="size-dot">XL</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card" data-category="sneakers">
+      <div class="product-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#0f1520 0%,#1a2235 60%,#080808 100%);display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 160 90" width="110" style="opacity:.3"><ellipse cx="80" cy="60" rx="70" ry="25" fill="currentColor"/><path d="M20 60 Q40 20 100 30 L130 55" stroke="currentColor" stroke-width="8" fill="none"/></svg>
+        </div>
+        <span class="product-badge">Hot</span>
+        <div class="product-actions">
+          <button class="quick-add" onclick="addToCart('Air Force Elite Sneaker','GHS 650','Sneakers')">+ Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Sneakers</div>
+        <div class="product-name">Air Force Elite Sneaker</div>
+        <div class="product-price-row">
+          <span class="product-price">GHS 650</span>
+          <span class="product-old">GHS 850</span>
+        </div>
+        <div class="product-sizes">
+          <div class="size-dot">40</div><div class="size-dot">41</div><div class="size-dot">42</div><div class="size-dot">43</div><div class="size-dot">44</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card" data-category="clothing">
+      <div class="product-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#0d1208 0%,#161c0c 60%,#0a0a0a 100%);display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 120 140" width="80" style="opacity:.3"><rect x="30" y="20" width="60" height="110" rx="4" fill="currentColor"/><rect x="5" y="20" width="25" height="80" rx="3" fill="currentColor"/><rect x="90" y="20" width="25" height="80" rx="3" fill="currentColor"/></svg>
+        </div>
+        <span class="product-badge sale">Sale</span>
+        <div class="product-actions">
+          <button class="quick-add" onclick="addToCart('Slim Cargo Jogger','GHS 320','Clothing')">+ Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Clothing</div>
+        <div class="product-name">Slim Cargo Jogger</div>
+        <div class="product-price-row">
+          <span class="product-price">GHS 320</span>
+          <span class="product-old">GHS 420</span>
+        </div>
+        <div class="product-sizes">
+          <div class="size-dot">S</div><div class="size-dot">M</div><div class="size-dot">L</div><div class="size-dot">XL</div><div class="size-dot">XXL</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card" data-category="sneakers">
+      <div class="product-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#180f0f 0%,#241515 60%,#080808 100%);display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 160 90" width="110" style="opacity:.3"><ellipse cx="80" cy="65" rx="65" ry="20" fill="currentColor"/><path d="M25 65 Q50 20 110 35 L135 60" stroke="currentColor" stroke-width="10" fill="none"/></svg>
+        </div>
+        <span class="product-badge">New</span>
+        <div class="product-actions">
+          <button class="quick-add" onclick="addToCart('Street Runner Low','GHS 480','Sneakers')">+ Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Sneakers</div>
+        <div class="product-name">Street Runner Low</div>
+        <div class="product-price-row">
+          <span class="product-price">GHS 480</span>
+        </div>
+        <div class="product-sizes">
+          <div class="size-dot">40</div><div class="size-dot">41</div><div class="size-dot">42</div><div class="size-dot">43</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product-card" data-category="clothing">
+      <div class="product-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#141018 0%,#1e1528 60%,#080808 100%);display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 120 130" width="80" style="opacity:.3"><rect x="15" y="10" width="90" height="115" rx="5" fill="currentColor"/><line x1="15" y1="40" x2="105" y2="40" stroke="#080808" stroke-width="3"/></svg>
+        </div>
+        <div class="product-actions">
+          <button class="quick-add" onclick="addToCart('Premium Tracksuit','GHS 540','Clothing')">+ Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Clothing</div>
+        <div class="product-name">Premium Tracksuit</div>
+        <div class="product-price-row">
+          <span class="product-price">GHS 540</span>
+        </div>
+        <div class="product-sizes">
+          <div class="size-dot">S</div><div class="size-dot">M</div><div class="size-dot">L</div><div class="size-dot">XL</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product-card" data-category="accessories">
+      <div class="product-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#18160a 0%,#26220f 60%,#0a0a0a 100%);display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 120 80" width="90" style="opacity:.3"><rect x="10" y="25" width="100" height="35" rx="18" fill="none" stroke="currentColor" stroke-width="6"/><rect x="30" y="30" width="60" height="25" rx="12" fill="currentColor"/></svg>
+        </div>
+        <span class="product-badge">New</span>
+        <div class="product-actions">
+          <button class="quick-add" onclick="addToCart('Gold Logo Cap','GHS 120','Accessories')">+ Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Accessories</div>
+        <div class="product-name">Gold Logo Cap</div>
+        <div class="product-price-row">
+          <span class="product-price">GHS 120</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="product-card" data-category="sneakers">
+      <div class="product-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#0a1210 0%,#0f1e18 60%,#050a0a 100%);display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 160 90" width="110" style="opacity:.3"><ellipse cx="80" cy="65" rx="60" ry="18" fill="currentColor"/><path d="M30 65 Q55 18 105 32 L130 58" stroke="currentColor" stroke-width="12" fill="none" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="product-badge sale">Sale</span>
+        <div class="product-actions">
+          <button class="quick-add" onclick="addToCart('High-Top Classic White','GHS 560','Sneakers')">+ Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Sneakers</div>
+        <div class="product-name">High-Top Classic White</div>
+        <div class="product-price-row">
+          <span class="product-price">GHS 560</span>
+          <span class="product-old">GHS 720</span>
+        </div>
+        <div class="product-sizes">
+          <div class="size-dot">40</div><div class="size-dot">41</div><div class="size-dot">42</div><div class="size-dot">43</div><div class="size-dot">44</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 8 -->
+    <div class="product-card" data-category="accessories">
+      <div class="product-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#0e0e0e 0%,#1c1c1c 60%,#080808 100%);display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 100 80" width="80" style="opacity:.3"><rect x="10" y="20" width="80" height="50" rx="6" fill="none" stroke="currentColor" stroke-width="5"/><path d="M10 35 h80" stroke="currentColor" stroke-width="5"/></svg>
+        </div>
+        <div class="product-actions">
+          <button class="quick-add" onclick="addToCart('Leather Bifold Wallet','GHS 150','Accessories')">+ Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Accessories</div>
+        <div class="product-name">Leather Bifold Wallet</div>
+        <div class="product-price-row">
+          <span class="product-price">GHS 150</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== BRAND STATEMENT ===== -->
+<div class="brand-statement">
+  <blockquote class="statement-quote">
+    "Style isn't what you wear — it's how you <em>own</em> every moment you walk into."
+  </blockquote>
+  <div class="statement-author">— Don_Lilkay's Fashion</div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="about">
+  <div class="about-grid">
+    <div class="about-img-stack reveal">
+      <div class="about-num">DL</div>
+      <div class="about-img-main">
+        <div style="width:100%;height:100%;background:linear-gradient(145deg,#1a1408 0%,#2c2010 50%,#0f0f0f 100%);display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:6rem;font-weight:700;color:rgba(200,168,75,.6);line-height:1;">DL</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(200,168,75,.35);margin-top:.5rem;">Don_Lilkay's</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-accent">
+        <div style="width:100%;height:100%;background:linear-gradient(145deg,#c8a84b 0%,#9a7d34 100%);display:flex;align-items:center;justify-content:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:rgba(0,0,0,.4);letter-spacing:.1em;">Since<br>2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">Born to <em>Elevate</em><br>Men's Style</h2>
+      <p class="about-text">
+        Don_Lilkay's Fashion was founded on one simple belief: every man deserves
+        to look exceptional. We source and curate only the finest men's clothing
+        and sneakers — pieces that blend street culture with refined elegance.
+      </p>
+      <p class="about-text">
+        Each item in our collection is handpicked for quality, fit, and that
+        undeniable edge that turns heads. From boardroom to street corner,
+        we dress men who refuse to blend in.
+      </p>
+      <div class="about-stats">
+        <div>
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Products</span>
+        </div>
+        <div>
+          <span class="stat-num">2K+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div>
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Authentic</span>
+        </div>
+      </div>
+      <a href="#shop" class="btn-primary">Shop the Collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+  <div class="section-head" style="text-align:center;margin-bottom:3.5rem;" class="reveal">
+    <div class="section-tag" style="justify-content:center;">What They Say</div>
+    <h2 class="section-title">Client <em>Reviews</em></h2>
+  </div>
+  <div class="testi-slider" id="testiSlider">
+    <div class="testi-track" id="testiTrack">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I ordered the Air Force Elite sneakers and I was blown away. The quality is unmatched, the delivery was fast, and the style is absolutely fire. Don_Lilkay's is my go-to brand now."</p>
+        <div class="testi-author">Kwame A.</div>
+        <div class="testi-location">Accra, Ghana</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The tracksuit fits perfectly and the fabric feels premium. I've gotten so many compliments. This brand understands what men want — style, comfort, and confidence all in one."</p>
+        <div class="testi-author">Ebo M.</div>
+        <div class="testi-location">Kumasi, Ghana</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Don_Lilkay's Fashion is the real deal. Authentic products, amazing customer service, and pieces that genuinely make you stand out. I've already placed three orders this month!"</p>
+        <div class="testi-author">Nana K.</div>
+        <div class="testi-location">Takoradi, Ghana</div>
+      </div>
+    </div>
+  </div>
+  <div class="testi-nav" id="testiNav">
+    <button class="testi-dot active" onclick="goSlide(0)"></button>
+    <button class="testi-dot" onclick="goSlide(1)"></button>
+    <button class="testi-dot" onclick="goSlide(2)"></button>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<div id="contact" class="newsletter">
+  <div class="newsletter-content">
+    <div class="section-tag">Stay in the Loop</div>
+    <h2 class="section-title" style="font-size:clamp(1.8rem,3.5vw,3rem);margin-bottom:.8rem;">
+      Join the <em>Elite</em>
+    </h2>
+    <p style="color:var(--smoke);font-size:.9rem;line-height:1.75;max-width:380px;margin-bottom:.5rem;">
+      Subscribe for exclusive drops, early access to new arrivals, and
+      members-only discounts straight to your inbox.
+    </p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Enter your email address" id="emailInput"/>
+      <button class="newsletter-submit" onclick="subscribeEmail()">Subscribe</button>
+    </div>
+  </div>
+  <div class="newsletter-img">
+    <div style="width:100%;height:100%;background:linear-gradient(145deg,#1a1408 0%,#2e2010 50%,#111 100%);display:flex;align-items:center;justify-content:center;">
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:10rem;font-weight:700;color:rgba(200,168,75,.12);line-height:1;">✦</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Don_Lilkay's<span> Fashion</span></div>
+      <p>Premium men's clothes and sneakers. Dressed for those who lead, not follow.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="Instagram">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="Twitter/X">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.766l7.73-8.835L1.254 2.25H8.08l4.259 5.629 5.905-5.629zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="Facebook">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="TikTok">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#shop">New Arrivals</a></li>
+        <li><a href="#categories">Men's Clothing</a></li>
+        <li><a href="#categories">Sneakers</a></li>
+        <li><a href="#categories">Accessories</a></li>
+        <li><a href="#shop">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">Email Us</a></li>
+        <li><a href="#">Visit Store</a></li>
+        <li><a href="#">Instagram DM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Don_Lilkay's Fashion. All rights reserved.</p>
+    <div class="payment-icons">
+      <span class="pay-icon">VISA</span>
+      <span class="pay-icon">Momo</span>
+      <span class="pay-icon">Cash</span>
+      <span class="pay-icon">MTN</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="handleCartOverlayClick(event)">
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="icon">🛍</div>
+        <p>Your cart is empty.<br>Start shopping!</p>
+        <a href="#shop" class="btn-primary" onclick="toggleCart()" style="margin-top:1rem;">Browse Products</a>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">GHS 0</strong>
+      </div>
+      <button class="cart-checkout">Proceed to Checkout →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* ---------- LOADER ---------- */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1600);
+  });
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  const cursor = document.getElementById('cursor');
+  const dot  = cursor.querySelector('.dot');
+  const ring = cursor.querySelector('.ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left  = mx + 'px'; dot.style.top  = my + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * .12; ry += (my - ry) * .12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  document.querySelectorAll('a,button,.product-card,.cat-card,.size-dot').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+  });
+
+  /* ---------- NAV SCROLL ---------- */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ---------- MOBILE MENU ---------- */
+  const mobileMenu = document.getElementById('mobileMenu');
+  const hamburger  = document.getElementById('hamburger');
+  let menuOpen = false;
+
+  function toggleMobile() {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    hamburger.style.color = menuOpen ? 'var(--gold)' : '';
+  }
+  function closeMobile() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    hamburger.style.color = '';
+  }
+
+  /* ---------- PRODUCT FILTER ---------- */
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (cat === 'all' || card.dataset.category === cat) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+  }
+
+  /* ---------- CART STATE ---------- */
+  let cart = [];
+  let cartOpen = false;
+
+  function toggleCart() {
+    cartOpen = !cartOpen;
+    document.getElementById('cartOverlay').classList.toggle('open', cartOpen);
+    document.body.style.overflow = cartOpen ? 'hidden' : '';
+    renderCart();
+  }
+
+  function handleCartOverlayClick(e) {
+    if (e.target === document.getElementById('cartOverlay')) toggleCart();
+  }
+
+  function addToCart(name, price, category) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) { existing.qty++; }
+    else { cart.push({ name, price, category, qty: 1 }); }
+    updateCartCount();
+    showToast(name + ' added to cart!');
+    renderCart();
+  }
+
+  function removeFromCart(idx) {
+    cart.splice(idx, 1);
+    updateCartCount();
+    renderCart();
+  }
+
+  function updateCartCount() {
+    const total = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cartCount').textContent = total;
+  }
+
+  function renderCart() {
+    const empty   = document.getElementById('cartEmpty');
+    const items   = document.getElementById('cartItems');
+    const footer  = document.getElementById('cartFooter');
+    const totalEl = document.getElementById('cartTotal');
+
+    if (cart.length === 0) {
+      empty.style.display  = '';
+      items.style.display  = 'none';
+      footer.style.display = 'none';
+      items.innerHTML = '';
+      return;
+    }
+
+    empty.style.display  = 'none';
+    items.style.display  = '';
+    footer.style.display = '';
+
+    let total = 0;
+    items.innerHTML = cart.map((item, i) => {
+      const raw = parseInt(item.price.replace(/[^0-9]/g,''));
+      total += raw * item.qty;
+      return `
+        <div class="cart-item">
+          <div class="cart-item-img">
+            <div style="width:100%;height:100%;background:linear-gradient(145deg,#1c1810,#2e2010);display:flex;align-items:center;justify-content:center;">
+              <span style="font-family:var(--font-display);font-size:1.5rem;color:rgba(200,168,75,.4);">DL</span>
+            </div>
+          </div>
+          <div>
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-meta">${item.category} · Qty: ${item.qty}</div>
+            <div class="cart-item-price">${item.price}</div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${i})">✕</button>
+        </div>`;
+    }).join('');
+    totalEl.textContent = 'GHS ' + total.toLocaleString();
+  }
+
+  /* ---------- TOAST ---------- */
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  /* ---------- TESTIMONIAL SLIDER ---------- */
+  let slide = 0;
+  const track = document.getElementById('testiTrack');
+  const dots  = document.querySelectorAll('.testi-dot');
+
+  function goSlide(n) {
+    slide = n;
+    track.style.transform = `translateX(-${n * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === n));
+  }
+
+  setInterval(() => goSlide((slide + 1) % dots.length), 5000);
+
+  /* ---------- NEWSLETTER ---------- */
+  function subscribeEmail() {
+    const input = document.getElementById('emailInput');
+    if (!input.value || !input.value.includes('@')) {
+      showToast('Please enter a valid email.');
+      return;
+    }
+    showToast('Welcome to Don_Lilkay\'s VIP list! 🎉');
+    input.value = '';
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer  = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
